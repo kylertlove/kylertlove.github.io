@@ -1,0 +1,21 @@
+// Personal projects shown on the Projects page. Add new entries here.
+// Each slug with a demo must also be registered in src/pages/ProjectDetail.jsx.
+export const projects = [
+  {
+    slug: 'sketchpad',
+    title: 'Sketchpad',
+    description:
+      'A freehand drawing canvas. Draw with a mouse or your finger on a touch screen.',
+    tags: ['React', 'Canvas API', 'Pointer events'],
+    repo: 'https://github.com/kylertlove/sketchpad--',
+  },
+  {
+    slug: 'drones',
+    title: 'Drones',
+    description:
+      'An arcade-style flying shooter built with TypeScript and HTML5 Canvas. Still a work in progress.',
+    tags: ['TypeScript', 'HTML5 Canvas', 'RequireJS'],
+    repo: 'https://github.com/kylertlove/Drones',
+    preview: '/games/drones/assets/drone-images/playerShip.png',
+  },
+]

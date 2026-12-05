@@ -1,23 +1,26 @@
-import { Container, Box, Typography, Button } from '@mui/material'
+import { Container, Box, Typography, Stack } from '@mui/material'
+import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined'
 import { useAppContext } from '../contexts/AppContext'
 
 export default function Home() {
-  const { isDarkMode, toggleDarkMode } = useAppContext()
+  const { resume } = useAppContext()
 
   return (
-    <Container maxWidth="lg">
-      <Box sx={{ py: 8, textAlign: 'center' }}>
-        <Typography variant="h1" gutterBottom>
-          Kyler Love
+    <Container maxWidth="md">
+      <Box sx={{ py: { xs: 10, md: 16 } }}>
+        <Typography variant="overline" color="primary">
+          Hello, I'm
         </Typography>
-        <Typography variant="h5" color="textSecondary" gutterBottom>
-          Senior Software Engineer
+        <Typography variant="h2" component="h1" sx={{ fontWeight: 700, mb: 1 }}>
+          {resume.name}
         </Typography>
-        <Box sx={{ mt: 4 }}>
-          <Button variant="contained" onClick={toggleDarkMode} size="large">
-            {isDarkMode ? 'Light Mode' : 'Dark Mode'}
-          </Button>
-        </Box>
+        <Typography variant="h5" color="text.secondary" gutterBottom>
+          {resume.title}
+        </Typography>
+        <Stack direction="row" spacing={1} alignItems="center" sx={{ color: 'text.secondary', mt: 2, mb: 3 }}>
+          <LocationOnOutlinedIcon fontSize="small" />
+          <Typography variant="body2">{resume.location}</Typography>
+        </Stack>
       </Box>
     </Container>
   )

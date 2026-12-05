@@ -1,16 +1,12 @@
-import { createContext, useContext, useState } from 'react'
+import { createContext, useContext } from 'react'
+import { resume } from '../data/resume'
+import { projects } from '../data/projects'
 
 const AppContext = createContext()
 
 export function AppProvider({ children }) {
-  const [isDarkMode, setIsDarkMode] = useState(false)
-
-  const toggleDarkMode = () => {
-    setIsDarkMode(!isDarkMode)
-  }
-
   return (
-    <AppContext.Provider value={{ isDarkMode, toggleDarkMode }}>
+    <AppContext.Provider value={{ resume, projects }}>
       {children}
     </AppContext.Provider>
   )

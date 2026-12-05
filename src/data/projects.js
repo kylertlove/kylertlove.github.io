@@ -18,4 +18,13 @@ export const projects = [
     repo: 'https://github.com/kylertlove/Drones',
     preview: '/games/drones/assets/drone-images/playerShip.png',
   },
+  {
+    slug: 'ng-statistics',
+    title: 'ng-statistics',
+    description:
+      'An exportable Angular library of statistics helpers: descriptive stats, percentiles, correlation, linear regression, and z-scores.',
+    tags: ['Angular', 'TypeScript', 'npm library'],
+    repo: 'https://github.com/kylertlove/ng-statistics',
+    preview: '/projects/ng-statistics-normalcdf.png',
+  },
 ]

@@ -51,9 +51,20 @@ export default function Projects() {
               </Stack>
             </CardContent>
             <CardActions sx={{ px: 2, pb: 2 }}>
-              <Button component={RouterLink} to={`/projects/${project.slug}`} variant="contained">
-                View project
-              </Button>
+              {project.liveUrl ? (
+                <Button
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="contained"
+                >
+                  View project
+                </Button>
+              ) : (
+                <Button component={RouterLink} to={`/projects/${project.slug}`} variant="contained">
+                  View project
+                </Button>
+              )}
               <IconButton
                 component="a"
                 href={project.repo}

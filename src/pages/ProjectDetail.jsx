@@ -2,14 +2,14 @@ import { Container, Box, Typography, Button, Chip, Stack } from '@mui/material'
 import { Link as RouterLink, Navigate, useParams } from 'react-router-dom'
 import ArrowBackIcon from '@mui/icons-material/ArrowBack'
 import GitHubIcon from '@mui/icons-material/GitHub'
+import OpenInNewIcon from '@mui/icons-material/OpenInNew'
 import { useAppContext } from '../contexts/AppContext'
 import Sketchpad from '../components/Sketchpad'
-import DronesDemo from '../components/DronesDemo'
 
-// Interactive demo component for each project slug.
+// Interactive in-site demo for each project slug. Projects without an entry
+// here are shown with their liveUrl instead.
 const demos = {
   sketchpad: Sketchpad,
-  drones: DronesDemo,
 }
 
 export default function ProjectDetail() {
@@ -53,16 +53,29 @@ export default function ProjectDetail() {
         </Box>
       )}
 
-      <Button
-        href={project.repo}
-        target="_blank"
-        rel="noopener noreferrer"
-        variant="outlined"
-        color="inherit"
-        startIcon={<GitHubIcon />}
-      >
-        View source on GitHub
-      </Button>
+      <Stack direction="row" useFlexGap flexWrap="wrap" gap={2}>
+        {project.liveUrl && (
+          <Button
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="contained"
+            startIcon={<OpenInNewIcon />}
+          >
+            Open live site
+          </Button>
+        )}
+        <Button
+          href={project.repo}
+          target="_blank"
+          rel="noopener noreferrer"
+          variant="outlined"
+          color="inherit"
+          startIcon={<GitHubIcon />}
+        >
+          View source on GitHub
+        </Button>
+      </Stack>
     </Container>
   )
 }

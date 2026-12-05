@@ -1,5 +1,7 @@
 // Personal projects shown on the Projects page. Add new entries here.
-// Each slug with a demo must also be registered in src/pages/ProjectDetail.jsx.
+// Each slug with an in-site demo must also be registered in src/pages/ProjectDetail.jsx.
+// Projects with a liveUrl are hosted on their own GitHub Pages site; the Projects
+// page links straight there (like /Poe/ does).
 export const projects = [
   {
     slug: 'sketchpad',
@@ -16,7 +18,7 @@ export const projects = [
       'An arcade-style flying shooter built with TypeScript and HTML5 Canvas. Still a work in progress.',
     tags: ['TypeScript', 'HTML5 Canvas', 'RequireJS'],
     repo: 'https://github.com/kylertlove/Drones',
-    preview: '/games/drones/assets/drone-images/playerShip.png',
+    liveUrl: 'https://kylertlove.github.io/Drones/',
   },
   {
     slug: 'ng-statistics',
@@ -25,6 +27,7 @@ export const projects = [
       'An exportable Angular library of statistics helpers: descriptive stats, percentiles, correlation, linear regression, and z-scores.',
     tags: ['Angular', 'TypeScript', 'npm library'],
     repo: 'https://github.com/kylertlove/ng-statistics',
+    liveUrl: 'https://kylertlove.github.io/ng-statistics/',
     preview: '/projects/ng-statistics-normalcdf.png',
   },
 ]
